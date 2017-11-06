@@ -3,7 +3,7 @@ Once the documentation task is completed,so as to review the changes on QA site,
 1) Go to Repo <a href="https://github.com/project-sunbird/project-sunbird.github.io/releases" target="_blank">Releases Section </a>
 2) Check the old releases & tags created to get the idea of previous created.
 2) Click on **"Draft a new release"**.
-3) Add a Tag version with prefix **"dev."** like - dev.x.y.z (Note - x, y and z are numbers and represents Major, Minor and Patch Release. Please Refer - http://semver.org/ )
+3) Add a Tag version with prefix **"dev."** like - dev.x.y.z (Note - x, y and z are numbers and represents Major, Minor and Patch Release. Please Refer - <a href="http://semver.org" target="_blank">Semantic Versioning</a> )
 4) Please keep **Target branch - "dev"**
 5) **Add Release Title & Description** for letting others know what was added / updated in this release.This will also help in roll back situations.
 6) Check the checkbox - "This is a pre-release"
