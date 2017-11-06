@@ -10,4 +10,4 @@ Once the documentation task is completed , so as to review the changes on QA sit
 7) Click "Publish release" button. Once this button is clicked, the QA Build Job will get triggered and the updated site will be deployed to <a href="http://sunbird-docs-qa.s3-website.ap-south-1.amazonaws.com/" target="_blank">QA Site</a> after 2-3 mins.
 8) Post QA Build Job is completed, An status update notification will be sent on Slack Channel & via email to the Project members of CircleCI.
 
-Once the site changes seems okay - you may proceed to Prod Deployment Section (https://github.com/project-sunbird/project-sunbird.github.io/wiki/Deployment-Steps-for-Prod)
+Once the site changes seems okay - you may proceed to <a href ="https://github.com/project-sunbird/project-sunbird.github.io/wiki/Deployment-Steps-for-Prod">Prod Deployment Section </a>
