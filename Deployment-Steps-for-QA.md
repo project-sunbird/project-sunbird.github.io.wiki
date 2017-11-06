@@ -1,4 +1,4 @@
-Once the documentation task is completed,so as to review the changes on QA site, Following steps will be required -
+Once the documentation task is completed , so as to review the changes on QA site, Following steps will be required -
 
 1) Go to Repo <a href="https://github.com/project-sunbird/project-sunbird.github.io/releases" target="_blank">Releases Section </a>
 2) Check the old releases & tags created to get the idea of previous created.
