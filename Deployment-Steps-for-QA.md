@@ -1,5 +1,3 @@
-## Deployment to QA
-
 Once the documentation task is completed,so as to review the changes on QA site, Following steps will be required -
 
 1) Go to Repo Releases Section -https://github.com/project-sunbird/project-sunbird.github.io/releases
