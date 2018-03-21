@@ -87,11 +87,15 @@ This is same as current prod
   * Dev folder will keep updated from the review trigger of site repo.
 
 ## Development Server 
-Nginx of development server needs to be configured such that each subdomain request should be served from their respective folders. So subdomain request should be handled such that it looks for the folder if available with the subdomain name in var/www/ directory. If available then point the the directory else redirect to the dev.sunbird.org . Eg - 
+Nginx of development server needs to be configured such that each subdomain request should be served from their respective folders. So subdomain request should be handled such that it looks for the folder if available with the subdomain name in var/www/ directory. If available then point the the directory else redirect to the dev.sunbird.org. This configuration should be wildcard.  Eg - 
 
 * pr-19.sunbird.org should point to var/www/pr-19 folder
 * pr-20.sunbird.org should point to var/www/pr-20 folder
 * release-1.4.5.sunbird.org should point to the var/www/release-1.4.5 folder
+
+Some references - 
+* http://nginx.org/en/docs/http/server_names.html#wildcard_names
+* http://dabase.com/e/04055/
 
 ### Background of base and relative path issue in AWS S3 Buckets
 * Current deployment process involves deployment of all non-prod sites inside the sub-directories of a S3 Bucket. 
@@ -115,4 +119,6 @@ Nginx of development server needs to be configured such that each subdomain requ
       * Approach 4 - Deploying in sub-domains this resolves the baseurl problem but the problem is aws s3 sindle bucket doesn't support sub-domains out of the box. 
 
 ### Background for shifting from AWS s3 bucket to proxy server
-AWS S3 doens
+AWS S3 doesn't support the wildcard sub-domain from the  sub-directories. 
+
+Possible solution is deploying code to the proxy server which serves the subdomain content from the respective directories. This serving should be wildcard so that it serves any dynamically created folders.
