@@ -1,0 +1,95 @@
+## Use Cases 
+Following are the expectations  -
+
+### Contributor - 
+contribute in Documentation.
+Docs Team - 
+contribute in docs & marketing landing pages
+Do build promotions 
+PR reviews
+Repositories
+The Current Docs site building repo will be divided into 2 repos
+Docs - contains docs content source code ( .md files) Eg - https://github.com/dev-sunbird/docs
+Site - contains site building code (Jekyll and Marketing Landing Pages)  Eg - https://github.com/dev-sunbird/dev-sunbird.github.io
+
+Docs Repo 
+This repo will have multiple branches where each branch will represent a product version. Master branch is the default branch and represent the upcoming / draft version. To release a version one will have to create a version branch from the master branch.
+Each branch will contain a version.yaml file which will store the information like - 
+Landing Pages Sections / blocks - Section / blocks title , image src, URL
+Sidebar data
+Link to version.yaml file - https://github.com/dev-sunbird/docs/blob/master/version.yaml
+Site Repo 
+Along with Jekyll Code this will contain -
+Branches.yaml  - This yaml file works like a controlling unit of versions. This stores information such as 
+what all branches / version are to be included in the build
+Which version is the latest version, published and are allowed to index in search engines.
+Link to branch.yaml file - https://github.com/dev-sunbird/dev-sunbird.github.io/blob/dev/_data/branches.yaml
+Some shell scripts - to make docs repo code ready for Jekyll builds based on information provided in branches.yaml file. Basically fetching those version branches and placing them at right place to make Jekyll builds feasible.
+
+Processes 
+
+Processes are same as the current prod has
+Edit a page 
+Contributor Clicks on edit page link
+does modifications on github
+sends pr
+modified pages urls  is added in pr comments
+Reviewer and contributor can reviews the output of pr 
+Reviewer does necessary changes if any issues found or changes requested by reviewer
+Pr is merged by reviewer
+builds are promoted by docs team
+Add a page
+Contributor requests for new page by adding issue on github
+Docs team creates a new md file at appropriate place and share link to contributor
+Contributor contributes content
+Sends pr
+added pages urls is added in pr comments
+Reviewer and contributor can reviews the output of pr 
+Reviewer does necessary changes if any issues found or changes requested by reviewer
+Pr is merged by reviewer
+Reviewer or docs team adds link in sidebar if required
+Builds are promoted by docs team
+Version Creation and Publishing
+Docs team works on master branch for upcoming versions. Necessary information is updated in md files and version.yaml file
+Once the version is ready, a new branch is created from the master branch.
+Version specific details are added in branches.yaml file of site repo
+Review site is generated . Site is reviewed
+Builds are promoted after reviewing
+
+Build Promotions
+Docs team creates a tag with prefix “releases-” on site repo
+Release site is created
+Release site is reviewed 
+If release site is good to go on prod then, the CircleCI workflow is approved to deploy on prod
+Artifacts from release site is promoted to the prod
+If release site was not good to go prod then necessary changes are done in docs or site repo until the release is good to go.
+CI / CD
+
+Triggers
+
+This is same as current prod 
+Docs Repo
+PR raised - For each pr raised a pr preview site will be created Eg -  pr-19.sunbird.org
+PR merged - If PR is merged it will trigger the review build of site repo and deploy to dev instance dev.sunbird.org
+Site Repo
+Commits - it will trigger the review build and deploy to dev.sunbird.org
+Release tag - this will create a site Eg - release-1.2.0.sunbird.org for each releases
+
+Build & Deploy Steps 
+Fetch site repo code 
+Run script to fetch docs repo code based on info provided in branches.yaml
+Process fetched docs repo code to make them feasible for Jekyll builds
+Build Site
+Deploy - This will move the build site to the dev server in their respective folders. like
+For PR the folder will be pr-<pr-id> Eg : pr-21 
+For release the folder will be release tag Eg:  release-1.2.5
+Dev folder will keep updated from the review trigger of site repo.
+
+Development Server 
+Nginx of development server needs to be configured such that each subdomain request should be served from their respective folders. So subdomain request should be handled such that it looks for the folder if available with the subdomain name in var/www/ directory. If available then point the the directory else redirect to the dev.sunbird.org . Eg - 
+
+pr-19.sunbird.org should point to var/www/pr-19 folder
+pr-20.sunbird.org should point to var/www/pr-20 folder
+release-1.4.5.sunbird.org should point to the var/www/release-1.4.5 folder
+
+
