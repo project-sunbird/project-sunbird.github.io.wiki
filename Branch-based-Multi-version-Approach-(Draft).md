@@ -31,26 +31,26 @@ Along with Jekyll Code this will contain -
 ## Processes 
 
 Processes are same as the current prod has
-Edit a page 
-Contributor Clicks on edit page link
-does modifications on github
-sends pr
-modified pages urls  is added in pr comments
-Reviewer and contributor can reviews the output of pr 
-Reviewer does necessary changes if any issues found or changes requested by reviewer
-Pr is merged by reviewer
-builds are promoted by docs team
-Add a page
-Contributor requests for new page by adding issue on github
-Docs team creates a new md file at appropriate place and share link to contributor
-Contributor contributes content
-Sends pr
-added pages urls is added in pr comments
-Reviewer and contributor can reviews the output of pr 
-Reviewer does necessary changes if any issues found or changes requested by reviewer
-Pr is merged by reviewer
-Reviewer or docs team adds link in sidebar if required
-Builds are promoted by docs team
+### Edit a page 
+1. Contributor Clicks on edit page link
+1. does modifications on github
+1. sends pr
+1. modified pages urls  is added in pr comments
+1. Reviewer and contributor can reviews the output of pr 
+1. Reviewer does necessary changes if any issues found or changes requested by reviewer
+1. Pr is merged by reviewer
+1. builds are promoted by docs team
+### Add a page
+1. Contributor requests for new page by adding issue on github
+1. Docs team creates a new md file at appropriate place and share link to contributor
+1. Contributor contributes content
+1. Sends pr
+1. added pages urls is added in pr comments
+1. Reviewer and contributor can reviews the output of pr 
+1. Reviewer does necessary changes if any issues found or changes requested by reviewer
+1. Pr is merged by reviewer
+1. Reviewer or docs team adds link in sidebar if required
+1. Builds are promoted by docs team
 Version Creation and Publishing
 Docs team works on master branch for upcoming versions. Necessary information is updated in md files and version.yaml file
 Once the version is ready, a new branch is created from the master branch.
