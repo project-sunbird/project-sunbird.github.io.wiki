@@ -1,18 +1,19 @@
 ## Use Cases 
 Following are the expectations  -
 
-### Contributor - 
-contribute in Documentation.
-Docs Team - 
-contribute in docs & marketing landing pages
-Do build promotions 
-PR reviews
-Repositories
-The Current Docs site building repo will be divided into 2 repos
-Docs - contains docs content source code ( .md files) Eg - https://github.com/dev-sunbird/docs
-Site - contains site building code (Jekyll and Marketing Landing Pages)  Eg - https://github.com/dev-sunbird/dev-sunbird.github.io
+* ### Contributor - 
+  * contribute in Documentation.
+* ### Docs Team - 
+  * contribute in docs & marketing landing pages
+  * Do build promotions 
+  * PR reviews
 
-Docs Repo 
+## Repositories
+The Current Docs site building repo will be divided into 2 repos
+  * Docs - contains docs content source code ( .md files) Eg - https://github.com/dev-sunbird/docs
+  * Site - contains site building code (Jekyll and Marketing Landing Pages)  Eg - https://github.com/dev-sunbird/dev-sunbird.github.io
+
+### Docs Repo 
 This repo will have multiple branches where each branch will represent a product version. Master branch is the default branch and represent the upcoming / draft version. To release a version one will have to create a version branch from the master branch.
 Each branch will contain a version.yaml file which will store the information like - 
 Landing Pages Sections / blocks - Section / blocks title , image src, URL
