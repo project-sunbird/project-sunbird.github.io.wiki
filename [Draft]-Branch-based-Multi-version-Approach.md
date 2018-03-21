@@ -95,8 +95,8 @@ Nginx of development server needs to be configured such that each subdomain requ
 
 ### Background of base and relative path issue in AWS S3 Buckets
 * Current deployment process involves deployment of all non-prod sites inside the sub-directories of a S3 Bucket. 
-  * Preview sites of PR goes in http://sunbird-docs-qa.s3-website.ap-south-1.amazonaws.com**/pr/<pr-id>**
-  * Release site goes in http://sunbird-docs-qa.s3-website.ap-south-1.amazonaws.com**/releases/<release-tag>**
+  * Preview sites of PR goes in http://sunbird-docs-qa.s3-website.ap-south-1.amazonaws.com/pr/<pr-id>
+  * Release site goes in http://sunbird-docs-qa.s3-website.ap-south-1.amazonaws.com/releases/<release-tag>
 
 **Problem Statement** -
 * dev.com/releases/1/ and dev.com/releases/2/ are two different sites as per the single bucket deployment process.so when one is navigating the dev.com/releases/1 site then all the relative urls should navigate to the dev.com/releases/1 pages only. 
