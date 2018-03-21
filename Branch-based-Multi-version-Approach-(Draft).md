@@ -67,9 +67,11 @@ Processes are same as the current prod has
 
 ### Triggers
 This is same as current prod 
+
 **Docs Repo**
 * PR raised - For each pr raised a pr preview site will be created Eg -  pr-19.sunbird.org
 * PR merged - If PR is merged it will trigger the review build of site repo and deploy to dev instance dev.sunbird.org
+
 **Site Repo**
 * Commits - it will trigger the review build and deploy to dev.sunbird.org
 * Release tag - this will create a site Eg - release-1.2.0.sunbird.org for each releases
